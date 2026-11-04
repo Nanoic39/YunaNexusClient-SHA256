@@ -28,5 +28,13 @@ export const publicRoutes: RouteRecordRaw = {
       component: () => import('../features/public/pages/Privacy.vue'),
       meta: { title: '隐私政策' },
     },
+    {
+      // 管理端新建的自定义页面（导航标记为展示的页面由此可达）；
+      // 静态路由优先级更高，因此 /login、/console 等不受影响。
+      path: ':pathMatch(.*)*',
+      name: 'content-page',
+      component: () => import('../features/public/pages/ContentPageView.vue'),
+      meta: { title: '页面' },
+    },
   ],
 }

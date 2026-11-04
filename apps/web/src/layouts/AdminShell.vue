@@ -26,17 +26,19 @@ const { logout, busy, error } = useLogout()
         </button>
       </div>
       <nav class="sidebar-navigation" aria-label="管理导航">
-        <p v-if="!collapsed" class="nav-label">账户管理</p>
-        <RouterLink
-          v-for="item in adminNavigation"
-          :key="item.path"
-          :to="item.path"
-          :title="item.label"
-          class="nav-link"
-          ><Icon :name="item.icon" :size="18" /><span v-if="!collapsed">{{
-            item.label
-          }}</span></RouterLink
-        >
+        <template v-for="group in adminNavigation" :key="group.label">
+          <p v-if="!collapsed" class="nav-label">{{ group.label }}</p>
+          <RouterLink
+            v-for="item in group.items"
+            :key="item.path"
+            :to="item.path"
+            :title="item.label"
+            class="nav-link"
+            ><Icon :name="item.icon" :size="18" /><span v-if="!collapsed">{{
+              item.label
+            }}</span></RouterLink
+          >
+        </template>
       </nav>
       <div class="sidebar-footer">
         <span class="workspace-indicator" /><span v-if="!collapsed">管理台</span>

@@ -13,5 +13,11 @@ export const adminRoutes: RouteRecordRaw = {
       component: () => import('../features/admin/users/pages/UserList.vue'),
       meta: { title: '用户管理' },
     },
+    {
+      path: 'content',
+      name: 'content',
+      component: () => import('../features/admin/content/pages/ContentEditor.vue'),
+      meta: { title: '门户内容' },
+    },
   ],
 }

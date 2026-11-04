@@ -1,7 +1,15 @@
 <script setup lang="ts">
-import { session } from '@yuna/core'
+import { computed } from 'vue'
+import { session, siteContent } from '@yuna/core'
 import WorkspaceBrand from '../app/components/WorkspaceBrand.vue'
 import DayNightToggle from '../app/components/DayNightToggle.vue'
+
+/** 导航由门户内容驱动：管理端把页面标记为「在导航中展示」即可出现在这里 */
+const navItems = computed(() => {
+  const pages = siteContent.navPages.value
+  if (!pages.length) return [{ path: '/', title: '首页' }]
+  return pages.map((page) => ({ path: page.path, title: page.title || page.path }))
+})
 </script>
 <template>
   <div class="public-shell">
@@ -9,7 +17,9 @@ import DayNightToggle from '../app/components/DayNightToggle.vue'
       <div class="public-header-inner">
         <RouterLink to="/" aria-label="YunaNexus 首页"><WorkspaceBrand /></RouterLink>
         <nav aria-label="公共导航">
-          <RouterLink to="/">首页</RouterLink><RouterLink to="/about">关于</RouterLink>
+          <RouterLink v-for="item in navItems" :key="item.path" :to="item.path">{{
+            item.title
+          }}</RouterLink>
         </nav>
         <div class="public-actions">
           <DayNightToggle /><RouterLink v-if="!session.isAuthenticated.value" class="workspace-button" to="/register"

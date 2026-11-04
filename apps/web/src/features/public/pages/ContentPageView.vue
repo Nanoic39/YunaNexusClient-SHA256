@@ -10,9 +10,12 @@ import { defaultContent, siteContent, type ContentPage } from '@yuna/core'
  * 内容以后端门户接口为准（`siteContent.loadPublic()` 在应用启动时拉取），
  * 接口不可用时 store 会回退到本地缓存 / 内置 `defaultContent`，
  * 因此门户在任何情况下都不会空白。
+ *
+ * 同时承担「自定义页面」的路由出口：管理端新建的页面（`/pricing` 等）由
+ * publicRoutes 的兜底子路由进来，路径取当前路由。
  */
 interface Props {
-  /** 页面路径；缺省取当前路由路径，便于后续做自定义页 */
+  /** 页面路径；缺省取当前路由路径，便于自定义页复用 */
   path?: string
 }
 
@@ -30,6 +33,9 @@ const page = computed<ContentPage | undefined>(() => {
   const normalized = siteContent.normalizePath(targetPath.value)
   return defaultContent.pages.find((item) => siteContent.normalizePath(item.path) === normalized)
 })
+
+/** 载入完成且两个来源都没有该页面时，才算真正的 404 */
+const missing = computed(() => !page.value && !siteContent.meta.loading)
 
 /** hero 区块本身已承担标题职责，其余页面用 description 做导语 */
 const lead = computed(() => {
@@ -55,6 +61,12 @@ function onNavigate(path: string): void {
       @navigate="onNavigate"
     />
   </div>
+  <div v-else-if="missing" class="content-missing">
+    <p class="content-missing__label">页面未找到</p>
+    <h1>这个页面还没有内容</h1>
+    <p>链接可能已失效，或该页面尚未在管理端发布。你可以回到首页继续浏览。</p>
+    <RouterLink class="workspace-button primary" to="/">返回首页</RouterLink>
+  </div>
 </template>
 <style scoped>
 .content-page {
@@ -67,5 +79,24 @@ function onNavigate(path: string): void {
   color: var(--ws-muted);
   font-size: var(--ws-font-body);
   line-height: 1.9;
+}
+.content-missing {
+  max-width: var(--ws-article-width);
+  padding-block: var(--ws-gap-10);
+}
+.content-missing__label {
+  color: var(--yuna-primary);
+  font-size: var(--ws-font-caption);
+  font-weight: 600;
+  margin-bottom: var(--ws-gap-3);
+}
+.content-missing h1 {
+  font-size: var(--ws-font-title);
+  margin-bottom: var(--ws-gap-3);
+}
+.content-missing p {
+  color: var(--ws-muted);
+  line-height: 1.9;
+  margin-bottom: var(--ws-gap-5);
 }
 </style>
