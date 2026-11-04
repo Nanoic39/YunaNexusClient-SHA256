@@ -15,6 +15,12 @@ export const router = createRouter({
       component: () => import('../features/auth/pages/Login.vue'),
       meta: { public: true, title: '登录' },
     },
+    {
+      path: '/register',
+      name: 'register',
+      component: () => import('../features/auth/pages/Register.vue'),
+      meta: { public: true, title: '注册' },
+    },
     ...[403, 404, 418].map((code) => ({
       path: `/${code}`,
       name: `status-${code}`,

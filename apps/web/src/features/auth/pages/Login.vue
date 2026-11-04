@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import WorkspaceBrand from '../../../app/components/WorkspaceBrand.vue'
 import DayNightToggle from '../../../app/components/DayNightToggle.vue'
 import { session } from '@yuna/core'
 import { useLogout } from '../composables/useLogout'
 import { useLogin } from '../composables/useLogin'
+const route = useRoute()
+const registered = computed(() => route.query.registered === '1')
 const { logout, error: logoutError } = useLogout()
 const {
   mode,
@@ -139,6 +143,7 @@ const {
             <div class="feedback" aria-live="polite">
               <p v-if="error" class="workspace-error" role="alert">{{ error }}</p>
               <p v-else-if="notice" class="send-notice">{{ notice }}</p>
+              <p v-else-if="registered" class="send-notice">账户创建成功，请使用新账户登录</p>
             </div>
             <button class="workspace-button primary submit-button" :disabled="busy">
               {{ busy ? '正在登录…' : '登录' }}
@@ -146,7 +151,9 @@ const {
           </form>
         </template>
       </section>
-      <p class="login-note">一个账户，访问你的全部工作空间。</p>
+      <p class="login-note">
+        一个账户，访问你的全部工作空间。<RouterLink to="/register">还没有账户？立即注册</RouterLink>
+      </p>
     </main>
     <footer class="login-footer">YunaNexus · 统一账户</footer>
   </div>
@@ -255,6 +262,9 @@ const {
   margin-top: var(--ws-gap-5);
   color: var(--ws-muted);
   font-size: var(--ws-font-caption);
+}
+.login-note a {
+  margin-inline-start: var(--ws-gap-1);
 }
 .login-footer {
   padding: var(--ws-gap-6);

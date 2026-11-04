@@ -12,7 +12,9 @@ import DayNightToggle from '../app/components/DayNightToggle.vue'
           <RouterLink to="/">首页</RouterLink><RouterLink to="/about">关于</RouterLink>
         </nav>
         <div class="public-actions">
-          <DayNightToggle /><RouterLink
+          <DayNightToggle /><RouterLink v-if="!session.isAuthenticated.value" class="workspace-button" to="/register"
+            >注册</RouterLink
+          ><RouterLink
             class="workspace-button"
             :to="session.isAuthenticated.value ? '/usr' : '/login'"
             >{{ session.isAuthenticated.value ? '个人中心' : '登录' }}</RouterLink
@@ -21,7 +23,13 @@ import DayNightToggle from '../app/components/DayNightToggle.vue'
       </div>
     </header>
     <main class="public-main"><RouterView /></main>
-    <footer class="public-footer"><span>YunaNexus</span><span>账户 · 应用 · 工作空间</span></footer>
+    <footer class="public-footer">
+      <span>YunaNexus</span>
+      <nav class="public-footer-links" aria-label="法律信息">
+        <RouterLink to="/terms">服务条款</RouterLink>
+        <RouterLink to="/privacy">隐私政策</RouterLink>
+      </nav>
+    </footer>
   </div>
 </template>
 <style scoped>
@@ -79,6 +87,13 @@ nav a.router-link-exact-active {
   justify-content: space-between;
   gap: var(--ws-gap-4);
   color: var(--ws-muted);
+  font-size: var(--ws-font-caption);
+}
+.public-footer-links {
+  gap: var(--ws-gap-5);
+  align-self: auto;
+}
+.public-footer-links a {
   font-size: var(--ws-font-caption);
 }
 @media (max-width: 600px) {

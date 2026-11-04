@@ -263,7 +263,7 @@ function elementHeading(el: ContentElement): boolean {
 .el-hero {
   position: relative;
   overflow: hidden;
-  padding: 28px;
+  padding: clamp(28px, 4vw, 52px);
   background: var(--yuna-surface);
   border: var(--yuna-card-border);
   border-left: 3px solid var(--yuna-primary);
@@ -278,21 +278,22 @@ function elementHeading(el: ContentElement): boolean {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  max-width: 880px;
+  gap: 14px;
+  max-width: 760px;
 }
 
 .el-hero__title {
-  font-size: clamp(24px, 2.5vw, 30px);
+  font-size: clamp(26px, 3.4vw, 42px);
   font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
   color: var(--yuna-gray-900);
 }
 
 .el-hero__text {
-  font-size: 14px;
-  line-height: 1.8;
+  max-width: 640px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.85;
   color: var(--yuna-gray-700);
 }
 
@@ -300,7 +301,7 @@ function elementHeading(el: ContentElement): boolean {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 /* ------------------------------- 通用元素 ------------------------------- */

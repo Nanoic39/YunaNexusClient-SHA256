@@ -5,6 +5,8 @@ export const adminRoutes: RouteRecordRaw = {
   meta: { requiresAdmin: true },
   children: [
     { path: '', redirect: '/console/users' },
+    // 门户内容里的主行动按钮指向控制台总览；当前仅开放用户管理，先做重定向避免 404
+    { path: 'dashboard', redirect: '/console/users' },
     {
       path: 'users',
       name: 'users',
